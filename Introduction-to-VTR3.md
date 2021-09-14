@@ -17,7 +17,7 @@ Outdoor environments are subject to continuous structural and appearance changes
 
 #### Spatio-Temporal Pose Graph (STPG)
 
-![stpg](./figs/stpg.png)
+![stpg](figs/stpg.png)
 
 Spatio-Temporal Pose Graph extends the normal relative pose graph structure by having two types of edges, namely _spatial_ edges and _temporal_ edges. Temporal edges link vertices that are temporally adjacent and is created from odometry during both teach and repeat connecting the newly created vertex to the last one. In contrast, spatial edges link vertices that are temporally distant yet spatially close and is created from map-based localization during repeat between the newly created vertex and map-associating vertex.
 
@@ -25,7 +25,7 @@ To compose a multi-experience map, the associated local maps from a small select
 
 ## System Architecture
 
-![architecture](./figs/architecture.png)
+![architecture](figs/architecture.png)
 
 Figure TODO shows the system architecture of VT&amp;R3 including its main components and information flow. VT&amp;R3 primarily relies on ROS2 to interface with sensors and robots and itself contains three ROS2 nodes:
 
@@ -40,7 +40,7 @@ Figure TODO shows the system architecture of VT&amp;R3 including its main compon
 
 ## System States and Transition Events - the State Machine Module
 
-![state machine](./figs/state_machine.png)
+![state machine](figs/state_machine.png)
 
 The state machine in VT&amp;R3 adopts a two-level hierarchical design. The higher level comprises three states: **Idle**, **Teach** and **Repeat**. **Teach** and **Repeat** are considered meta-states within which lower level states are defined as listed below. State transitions are triggered by user commands or when certain conditions are met. Figure TODO provides a graphical summary of the system's states and transition events.
 
@@ -73,7 +73,7 @@ The state estimator utilizes a sensor-specific, customizable data processing pip
 - **vertex creation**: determines whether a new vertex should be created, defines an associating local frame (usually the instant robot frame at which vertex is created), transforms the metric map to this frame and stores it into the vertex.
 - **localization** (map-based localization): given a target vertex, estimates the robot's pose with respect to the local frame of this vertex using its associated local map.
 
-![pipeline](./figs/pipeline.png)
+![pipeline](figs/pipeline.png)
 
 These functions are called by the state estimator for topo-metric map contruction and computing path following errors. The inputs to these functions depend on the current system state.
 
@@ -83,7 +83,7 @@ TODO: LiDAR pipeline specification, Stereo-Camera pipeline specification
 
 During path following at the repeat phase, the state estimator is given a sequence of vertices as the planned route and needs to 1. come up with a prior estimate of the live robot pose with respect to the current vertex for localization and 2. decide when to switch to the next vertex in sequence. To this end, the VT&amp;R3 state estimator uses a **Localization Chain** data structure to keep track of the important vertices in the pose graph and their respective transforms.
 
-![localization chain](./figs/loc-chain.png)
+![localization chain](figs/loc-chain.png)
 
 We use a ‘tree’ model to name vertices in the chain, going from the trunk vertex (defined as the closest vertex spatially on the privileged path), through the branch (the closest vertex on the privileged path with a successfully MLESAC estimated transform to the current path), twig (the corresponding vertex to the branch on the current path) and leaf (latest live vertex) vertices.
 

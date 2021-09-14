@@ -13,7 +13,7 @@ VT&amp;R3 requires either a stereo camera or a spinning LiDAR. Examples:
 - stereo camera: [FLIR Bumblebee XB3 FireWire](https://www.flir.ca/support/products/bumblebee-xb3-firewire/#Overview)
 - LiDAR: Waymo Honeycomb, [Velodyne Alpha Prime](https://velodynelidar.com/products/alpha-prime/)
 
-See [this page](./new_sensor_robot.md) for how to use VT&amp;R3 with your own camera/LiDAR sensors.
+See [this page](Setting-Up-VTR3-with-a-New-Sensor-or-Robot) for how to use VT&amp;R3 with your own camera/LiDAR sensors.
 
 ### Robot
 
@@ -69,8 +69,8 @@ git submodule update --init --remote
 
 Machine specific settings
 
-- Change [Nvidia GPU compute capability](https://developer.nvidia.com/cuda-gpus) in [gpusurf](../main/src/deps/gpusurf/gpusurf/CMakeLists.txt) line 16 based on your GPU model (default to 7.5).
-- Change `OpenCV_DIR` in [gpusurf](../main/src/deps/gpusurf/gpusurf/CMakeLists.txt) line 21 and [vtr_common](../main/src/vtr_common/vtr_include.cmake) line 48 to point to your OpenCV+CUDA installation (default to `/usr/local/opencv_cuda/lib/cmake/opencv4`). If you do not have an OpenCV+CUDA installation, keep the default value for now, continue to the next section and we will eventually install OpenCV to this location [here](#install-opencv-450).
+- Change [Nvidia GPU compute capability](https://developer.nvidia.com/cuda-gpus) in [gpusurf](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/main/src/deps/gpusurf/gpusurf/CMakeLists.txt#L16) line 16 based on your GPU model (default to 7.5).
+- Change `OpenCV_DIR` in [gpusurf](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/main/src/deps/gpusurf/gpusurf/CMakeLists.txt#L21) line 21 and [vtr_common](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/main/src/vtr_common/vtr_include.cmake#L48) line 48 to point to your OpenCV+CUDA installation (default to `/usr/local/opencv_cuda/lib/cmake/opencv4`). If you do not have an OpenCV+CUDA installation, keep the default value for now, continue to the next section and we will eventually install OpenCV to this location [here](#install-opencv-450).
 
 ## Install system dependencies
 
@@ -238,12 +238,12 @@ source ${VTRDEPS}/vtr_ros2_deps/install/setup.bash  # source the overlayed works
 
 For external users, we assume that the necessary sensor drivers and robot description packages have been installed already, so that data from sensors can be published to a ROS2 topic, and robot frames and transformations are published via the [robot_state_publisher](http://wiki.ros.org/robot_state_publisher).
 
-- See [this page](./new_sensor_robot.md) for how to use VT&amp;R3 with your own camera/LiDAR sensors and robots.
-- See ROS2 packges in [this directory](../robots/ros2) for some example robot description packages.
+- See [this page](Setting-Up-VTR3-with-a-New-Sensor-or-Robot) for how to use VT&amp;R3 with your own camera/LiDAR sensors and robots.
+- See ROS2 packges in [this directory](https://github.com/utiasASRL/vtr3/tree/main/robots/ros2/) for some example robot description packages.
 
-ASRL students please follow instructions on [this page](./internal_driver_installation.md) to install drivers for our sensors.
+ASRL students please follow instructions on [this page](INTERNAL-Driver-Installation-Guide) to install drivers for our sensors.
 
-Our [sample dataset](./datasets.md) for VT&amp;R3 are collected using the UTIAS Grizzly platform equipped with a Waymo Honeycomb LiDAR and a FLIR Bumblebee XB3 stereo camera. To use these datasets, it is necessary to install the UTIAS Grizzly description packages in [this directory](../robots/ros2).
+Our [sample dataset](VTR3-Sample-Datasets) for VT&amp;R3 are collected using the UTIAS Grizzly platform equipped with a Waymo Honeycomb LiDAR and a FLIR Bumblebee XB3 stereo camera. To use these datasets, it is necessary to install the UTIAS Grizzly description packages in [this directory](https://github.com/utiasASRL/vtr3/tree/main/robots/ros2/).
 
 ```bash
 # source the ROS2 workspace with necessary dependencies installed
@@ -275,7 +275,7 @@ npm --prefix ${VTRUI} run build
 
 ### Build and install VT&amp;R3 add-ons
 
-These additional ROS2 packages are mainly used for testing and running VT&amp;R3 offline with datasets. The [vtr_bumblebee_xb3](../extra/src/vtr_bumblebee_xb3) package converts stereo image output from the pgr_triclop library to VT&amp;R3 expected input format.
+These additional ROS2 packages are mainly used for testing and running VT&amp;R3 offline with datasets. The [vtr_bumblebee_xb3](https://github.com/utiasASRL/vtr3/tree/main/extra/src/vtr_bumblebee_xb3) package converts stereo image output from the pgr_triclop library to VT&amp;R3 expected input format.
 
 Source the ROS2 workspace with VT&amp;R3 plus drivers and robot packages installed
 
@@ -289,4 +289,4 @@ colcon build --symlink-install
 source ${VTRSRC}/extra/install/setup.bash
 ```
 
-After installing VT&amp;R3, the in-source documentation can be accessed by opening [index.html](../main/install/vtr_documentation/docs/html/index.html) at `main/install/vtr_documentation/docs/html/index.html` in browser.
+After installing VT&amp;R3, the in-source documentation can be accessed by opening the `index.html` at `main/install/vtr_documentation/docs/html/index.html` in the browser.

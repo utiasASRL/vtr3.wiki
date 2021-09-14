@@ -1,4 +1,4 @@
-Before installing our own drivers and robot description packages, you should first install all VT&amp;R3 dependencies by following the [installation guide](./installation_guide.md) up until the `build and install driver and robot description packages` section.
+Before installing our own drivers and robot description packages, you should first install all VT&amp;R3 dependencies by following the [installation guide](Installation-Guide) up until the `build and install driver and robot description packages` section.
 
 Download, build and install drivers and robot description packages for ASRL internal use.
 

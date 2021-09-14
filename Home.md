@@ -25,6 +25,6 @@ Welcome to the VT&amp;R3 wiki!
 
 ## Development Guidelines
 
-- [Debug Mode and Unit Testing](/Debug-Mode-and-Unit-Testing)
-- [Coding Style](/Coding-Style)
-- [Contributing to VT&amp;R3](/Contributing-Guide)
+- [Debug Mode and Unit Testing](Debug-Mode-and-Unit-Testing)
+- [Coding Style](Coding-Style)
+- [Contributing to VT&amp;R3](Contributing-Guide)

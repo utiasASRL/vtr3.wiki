@@ -2,7 +2,7 @@ Welcome to the VT&amp;R3 wiki!
 
 ## Overview and Introduction
 
-- [Introduction to VT&amp;R3](https://github.com/utiasASRL/vtr3/wiki/Introduction-to-VTR3)
+- [Introduction to VT&amp;R3](Introduction-to-VTR3.md)
 - [Related Research](https://github.com/utiasASRL/vtr3/wiki/Related-Research)
 
 ## Installation

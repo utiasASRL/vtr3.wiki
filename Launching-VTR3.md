@@ -2,6 +2,8 @@ TODO: Jordy
 
 We use [tmux](https://github.com/tmux/tmux/wiki) and [tmuxp](https://github.com/tmux-python/tmuxp) to launch and run VT&amp;R3. They are useful tools that allow multiple terminal sessions to be launched and accessed simultaneously in a single window.
 
+file:///home/jordy/Documents/Promotional%20Video/vtr3_tutorial_compressed.mp4
+
 ### Offline Mode
 
 With the datasets above, VT&amp;R3 can be run without connecting to any sensor or robot.

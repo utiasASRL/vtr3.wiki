@@ -1,6 +1,6 @@
 ### VTR3 Tutorial
 
-A comprehensive video tutorial was created to get new users familiar with the User Interface as well as explore the features available for VT&amp;R3. We recommend viewing this video before attempting to run any version of VT&amp;R3. This demo will show how to:
+A comprehensive video tutorial was created to get new users familiar with the User Interface as well as explore the features available for VT&amp;R3. We recommend viewing this video before attempting to run any version of VT&amp;R3. This demo will show you how to:
 
 - Initialize the user interface
 - Enter teach mode and manually drive a new path
@@ -24,11 +24,13 @@ When using the [VTR3 Sample Datasets](https://github.com/utiasASRL/vtr3/wiki/VTR
 #### Prerequisites
 We use [tmux](https://github.com/tmux/tmux/wiki) and [tmuxp](https://github.com/tmux-python/tmuxp) to launch and run VT&amp;R3. They are useful tools that allow multiple terminal sessions to be launched and accessed simultaneously in a single window.
 
-- Installed VT&amp;R3+UI inside `main` folder including all its dependencies.
-- Installed Grizzly robot description packages inside `robots` folder.
-- Downloaded the `utias_20210812_lidar_rosbag` dataset into `${VTRDATA}`. (For LiDAR version only)
-- Downloaded the `utias_20210412_camera_vtr_storage` dataset into `${VTRDATA}`. (For Stereo Camera version only)
-- Installed `pgr_triclops` package inside `drivers/ros2` folder and `vtr_bumblebee_xb3` package inside `extra` folder. (For Stereo Camera version only)
+In addition, you must first:
+
+- Install VT&amp;R3+UI inside `main` folder including all its dependencies.
+- Install Grizzly robot description packages inside `robots` folder.
+- Download the `utias_20210812_lidar_rosbag` dataset into `${VTRDATA}`. (For LiDAR version only)
+- Download the `utias_20210412_camera_vtr_storage` dataset into `${VTRDATA}`. (For Stereo Camera version only)
+- Install `pgr_triclops` package inside `drivers/ros2` folder and `vtr_bumblebee_xb3` package inside `extra` folder. (For Stereo Camera version only)
 
 #### Stereo SURF-Feature-Based T&R
 
@@ -37,7 +39,8 @@ Launching VT&amp;R3 to use stereo camera images as input:
   tmuxp load ${VTRSRC}/launch/offline_bumblebee_grizzly.launch.yaml
   ```
 
-- Data playback for teaching a path (run in a separate terminal):
+Data playback for teaching a path:
+- Run these lines in a separate terminal after initializing the UI into teach mode.
   ```bash
   # replay the first image sequence
   source ${VTRSRC}/extra/install/setup.bash
@@ -45,7 +48,8 @@ Launching VT&amp;R3 to use stereo camera images as input:
   ros2 run vtr_bumblebee_xb3 BumblebeeReplay   ${VTRDATA}/utias_20210412_camera_vtr_storage front_xb3 false          900     3500  1             0
   ```
 
-- Data playback for repeating a path (run in a separate terminal):
+Data playback for repeating a path:
+- Run these lines in a separate terminal after teaching a path, entering repeat mode, and specifying repeat waypoints.
   ```bash
   # replay the second image sequence
   source ${VTRSRC}/extra/install/setup.bash
@@ -64,15 +68,16 @@ Launching VT&amp;R3 to use LiDAR point-clouds as input:
   tmuxp load ${VTRSRC}/launch/offline_honeycomb_grizzly.launch.yaml
   ```
   
-- Data playback for teaching a path (run in a separate terminal):
-
+Data playback for teaching a path:
+- Run these lines in a separate terminal after initializing the UI into teach mode.
   ```bash
   # replay the first rosbag
   source ${VTRSRC}/main/install/setup.bash
   ros2 bag play ${VTRDATA}/utias_20210812_lidar_rosbag/rosbag2_2021_08_12-20_02_12
   ```
   
-- Data playback for repeating a path (run in a separate terminal):
+Data playback for repeating a path:
+- Run these lines in a separate terminal after teaching a path, entering repeat mode, and specifying repeat waypoints.
   ```bash
   # replay the second rosbag
   source ${VTRSRC}/main/install/setup.bash
@@ -122,5 +127,4 @@ Use `online_honeycomb_grizzly.launch.yaml` to launch VT&amp;R3. The web UI shoul
 tmuxp load ${VTRSRC}/launch/online_honeycomb_grizzly.launch.yaml
 ```
 
-You should now be able to use VT&R3 the same as in offline mode with a dataset.
-
+You should now be able to use VT&R3 same as in offline mode with dataset.

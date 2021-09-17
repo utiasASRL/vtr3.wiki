@@ -1,75 +1,84 @@
-TODO: Jordy
+### VTR3 Tutorial
 
-We use [tmux](https://github.com/tmux/tmux/wiki) and [tmuxp](https://github.com/tmux-python/tmuxp) to launch and run VT&amp;R3. They are useful tools that allow multiple terminal sessions to be launched and accessed simultaneously in a single window.
+A comprehensive video tutorial was created to get new users familiar with the User Interface as well as explore the features available for VT&amp;R3. We recommend viewing this video before attempting to run any version of VT&amp;R3. This demo will show how to:
+
+- Initialize the user interface
+- Enter teach mode and manually drive a new path
+- Perform loop closures
+- Align the pose graph with the satellite imagery
+- Teach additional branches to a graph
+- Repeat along a path to user defined waypoints
+- Utilize multi-experience localization
+- Load and initialize pose graphs from previous driving sessions
+
+__EMBED VIDEO TUTORIAL HERE__ 
+
+
+We also have some supplementary tutorials specific for the offline versions of [Stereo SURF-Feature-Based T&amp;R](https://drive.google.com/file/d/12OkMyHeFCCE6MkJDMRz89GfIJI7xFtJA/view?usp=sharing) and [LiDAR Point-Cloud-Based T&amp;R](https://drive.google.com/file/d/19xbPbynoPbpjamt2RJ0-OfQGhCUmqRqE/view?usp=sharing) which may be useful for seeing data playback sequencing.
+
 
 ### Offline Mode
 
-With the datasets above, VT&amp;R3 can be run without connecting to any sensor or robot.
+When using the [VTR3 Sample Datasets](https://github.com/utiasASRL/vtr3/wiki/VTR3-Sample-Datasets), VT&amp;R3 can be run in offline mode without connecting to any sensor or robot.
 
-#### Stereo SURF-Feature-Based T&R
-
-Prerequisites
+#### Prerequisites
+We use [tmux](https://github.com/tmux/tmux/wiki) and [tmuxp](https://github.com/tmux-python/tmuxp) to launch and run VT&amp;R3. They are useful tools that allow multiple terminal sessions to be launched and accessed simultaneously in a single window.
 
 - Installed VT&amp;R3+UI inside `main` folder including all its dependencies.
 - Installed Grizzly robot description packages inside `robots` folder.
-- Installed `pgr_triclops` package inside `drivers/ros2` folder and `vtr_bumblebee_xb3` package inside `extra` folder.
-- Downloaded the `utias_20210412_camera_vtr_storage` dataset into `${VTRDATA}`.
+- Downloaded the `utias_20210812_lidar_rosbag` dataset into `${VTRDATA}`. (For LiDAR version only)
+- Downloaded the `utias_20210412_camera_vtr_storage` dataset into `${VTRDATA}`. (For Stereo Camera version only)
+- Installed `pgr_triclops` package inside `drivers/ros2` folder and `vtr_bumblebee_xb3` package inside `extra` folder. (For Stereo Camera version only)
 
-The video demo [at this link](https://drive.google.com/file/d/12OkMyHeFCCE6MkJDMRz89GfIJI7xFtJA/view?usp=sharing) shows how to
+#### Stereo SURF-Feature-Based T&R
 
-- Launch VT&amp;R3 to use stereo camera images as input.
+Launching VT&amp;R3 to use stereo camera images as input:
   ```bash
   tmuxp load ${VTRSRC}/launch/offline_bumblebee_grizzly.launch.yaml
   ```
-- Use the UI to start teaching a path.
+
+- Data playback for teaching a path (run in a separate terminal):
   ```bash
   # replay the first image sequence
   source ${VTRSRC}/extra/install/setup.bash
   # ros2 run vtr_bumblebee_xb3 BumblebeeReplay <dataset directory>                          <topic>   <manual scrub> <start> <end> <replay rate> <sequence>
   ros2 run vtr_bumblebee_xb3 BumblebeeReplay   ${VTRDATA}/utias_20210412_camera_vtr_storage front_xb3 false          900     3500  1             0
   ```
-- Use the UI to perform loop closure, i.e., merge into existing path.
-- Use the UI to align the graph with the underlying satellite map.
-- Use the UI to place the robot on a different location in the graph.
-- Use the UI to specify a repeat path and start repeating the path.
+
+- Data playback for repeating a path (run in a separate terminal):
   ```bash
   # replay the second image sequence
   source ${VTRSRC}/extra/install/setup.bash
   # ros2 run vtr_bumblebee_xb3 BumblebeeReplay <dataset directory>                          <topic>   <manual scrub> <start> <end> <replay rate> <sequence>
   ros2 run vtr_bumblebee_xb3 BumblebeeReplay   ${VTRDATA}/utias_20210412_camera_vtr_storage front_xb3 false          900     3500  1             1
   ```
+
 - Terminate VT&amp;R3 (`Ctrl-C` once in terminal)
 
 #### LiDAR Point-Cloud-Based T&R
 
-Prerequisites
 
-- Installed VT&amp;R3+UI inside `main` folder including all its dependencies
-- Installed Grizzly robot description packages inside `robots` folder
-- Downloaded the `utias_20210812_lidar_rosbag` dataset into `${VTRDATA}`.
-
-The video demo [at this link](https://drive.google.com/file/d/19xbPbynoPbpjamt2RJ0-OfQGhCUmqRqE/view?usp=sharing) shows how to
-
-- Launch VT&amp;R3 to use LiDAR point-clouds as input
+Launching VT&amp;R3 to use LiDAR point-clouds as input:
   ```bash
   # launch command
   tmuxp load ${VTRSRC}/launch/offline_honeycomb_grizzly.launch.yaml
   ```
-- Use the UI to start teaching a path and replay point-clouds from the dataset
+  
+- Data playback for teaching a path (run in a separate terminal):
+
   ```bash
   # replay the first rosbag
   source ${VTRSRC}/main/install/setup.bash
   ros2 bag play ${VTRDATA}/utias_20210812_lidar_rosbag/rosbag2_2021_08_12-20_02_12
   ```
-- Use the UI to perform loop closure, i.e., merge into existing path.
-- Use the UI to align the graph with the underlying satellite map.
-- Use the UI to place the robot on a different location in the graph.
-- Use the UI to specify a repeat path and start repeating the path.
+  
+- Data playback for repeating a path (run in a separate terminal):
   ```bash
   # replay the second rosbag
   source ${VTRSRC}/main/install/setup.bash
   ros2 bag play ${VTRDATA}/utias_20210812_lidar_rosbag/rosbag2_2021_08_12-20_14_20
   ```
+  
 - Terminate VT&amp;R3 (`Ctrl-C` once in terminal)
 
 ### (INTERNAL) Online Mode - VT&amp;R3 on Grizzly
@@ -113,4 +122,5 @@ Use `online_honeycomb_grizzly.launch.yaml` to launch VT&amp;R3. The web UI shoul
 tmuxp load ${VTRSRC}/launch/online_honeycomb_grizzly.launch.yaml
 ```
 
-You should now be able to use VT&R3 same as in offline mode with dataset.
+You should now be able to use VT&R3 the same as in offline mode with a dataset.
+

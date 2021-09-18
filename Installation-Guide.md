@@ -8,7 +8,7 @@ VT&amp;R3 requires a high-powered, NVIDIA GPU-enabled machine that is able to ru
 
 ### Sensor
 
-VT&amp;R3 requires either a stereo camera or a spinning LiDAR. Examples:
+VT&amp;R3 can handle data from either a stereo camera or a spinning LiDAR. Examples:
 
 - stereo camera: [FLIR Bumblebee XB3 FireWire](https://www.flir.ca/support/products/bumblebee-xb3-firewire/#Overview)
 - LiDAR: Waymo Honeycomb, [Velodyne Alpha Prime](https://velodynelidar.com/products/alpha-prime/)
@@ -43,20 +43,20 @@ If the default values above are used, the final directory structure should look 
 
 ```text
 |- ~/ASRL
-  |- data              datasets for VTR3
+  |- data              sample datasets
   |- temp              temporary files
-  |- venv              python virtual env for VTR3 (NOTE: currently not used, but will do eventually)
-  |- vtr3              VTR3 source code and installation
-    |- drivers           sensor, controller drivers not specific to VTR3
-    |- extra             VTR3 specific sensor, robot, dataset specific add-ons
+  |- venv              a python virtual environment (NOTE: currently not used, but will do eventually)
+  |- vtr3              source code and installation
+    |- config            configuration files
+    |- extra             sensor, robot and dataset specific add-ons
     |- launch            tmuxp launch files
-    |- main              main packages of VTR3, must be installed to get a working system
-    |- robots            robot description packages not specific to VTR3
-  |- workspace         system dependencies source code and (maybe) installation
-    |- opencv            opencv source code cloned from github, installed to /usr/local/[lib,bin]
-    |- opencv_contrib    extra opencv source code cloned from github, installed together with opencv
-    |- proj              the latest version of PROJ, installed to /usr/local/[lib,bin]
-    |- vtr_ros2_deps     VTR3 dependencies from public repositories without modification
+    |- main              main VTR3 ROS2 packages
+    |- robots            example robot description packages
+  |- workspace         system dependencies source code and installation
+    |- opencv            opencv source code cloned from GitHub, installed to /usr/local/opencv_cuda/[lib,bin]
+    |- opencv_contrib    opencv contrib source code cloned from GitHub, installed together with opencv
+    |- proj              PROJ source code cloned from GitHub, installed to /usr/local/[lib,bin]
+    |- vtr_ros2_deps     VTR3 dependencies from ROS2 packages
 ```
 
 ## Download VT&amp;R3 source code
@@ -70,7 +70,7 @@ git submodule update --init --remote
 Machine specific settings
 
 - Change [Nvidia GPU compute capability](https://developer.nvidia.com/cuda-gpus) in [gpusurf](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/main/src/deps/gpusurf/gpusurf/CMakeLists.txt#L16) line 16 based on your GPU model (default to 7.5).
-- Change `OpenCV_DIR` in [gpusurf](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/main/src/deps/gpusurf/gpusurf/CMakeLists.txt#L21) line 21 and [vtr_common](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/main/src/vtr_common/vtr_include.cmake#L48) line 48 to point to your OpenCV+CUDA installation (default to `/usr/local/opencv_cuda/lib/cmake/opencv4`). If you do not have an OpenCV+CUDA installation, keep the default value for now, continue to the next section and we will eventually install OpenCV to this location [here](#install-opencv-450).
+- Change `OpenCV_DIR` in [gpusurf](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/main/src/deps/gpusurf/gpusurf/CMakeLists.txt#L21) line 21 and [vtr_common](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/main/src/vtr_common/vtr_include.cmake#L48) line 48 to point to your OpenCV+CUDA installation (default to `/usr/local/opencv_cuda/lib/cmake/opencv4`). If you do not have an OpenCV+CUDA installation, keep the default value for now, continue to the next section, and we will eventually install OpenCV to this location [here](#install-opencv-450).
 
 ## Install system dependencies
 
@@ -243,7 +243,7 @@ For external users, we assume that the necessary sensor drivers and robot descri
 
 ASRL students please follow instructions on [this page](INTERNAL-Driver-Installation-Guide) to install drivers for our sensors.
 
-Our [sample dataset](VTR3-Sample-Datasets) for VT&amp;R3 are collected using the UTIAS Grizzly platform equipped with a Waymo Honeycomb LiDAR and a FLIR Bumblebee XB3 stereo camera. To use these datasets, it is necessary to install the UTIAS Grizzly description packages in [this directory](https://github.com/utiasASRL/vtr3/tree/main/robots/ros2/).
+Our [sample datasets](VTR3-Sample-Datasets) for VT&amp;R3 are collected using the UTIAS Grizzly platform equipped with a Waymo Honeycomb LiDAR and a [FLIR Bumblebee XB3](https://www.flir.ca/support/products/bumblebee-xb3-firewire/#Overview) stereo camera. To use these datasets, it is necessary to install the UTIAS Grizzly description packages in [this directory](https://github.com/utiasASRL/vtr3/tree/main/robots/ros2/).
 
 ```bash
 # source the ROS2 workspace with necessary dependencies installed

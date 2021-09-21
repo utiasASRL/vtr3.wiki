@@ -4,7 +4,7 @@ Stereo camera
 
 - expected stereo image input format (vtr customized ros2 message `rig_images`).
 - example on how to convert stereo-camera images to our message format
-- what topic vtr listens to (`xb3_images`) and how to change it
+- what topic vtr listens to (`images`) and how to change it
 
 LiDAR
 

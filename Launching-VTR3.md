@@ -28,8 +28,7 @@ In addition, you must first:
 
 - Install VT&amp;R3+UI inside `main` folder including all its dependencies.
 - Install Grizzly robot description packages inside `robots` folder.
-- Download the `utias_20210812_lidar_rosbag` dataset into `${VTRDATA}`. (For LiDAR version only)
-- Download the `utias_20210412_camera_vtr_storage` dataset into `${VTRDATA}`. (For Stereo Camera version only)
+- Download the `utias_20210921_ros2bag` dataset from [here](https://drive.google.com/drive/folders/1mPgBBOGbbJ6zS2oaua_9PlK7r7nP_N1I?usp=sharing) into `${VTRDATA}`.
 - Install `pgr_triclops` package inside `drivers/ros2` folder and `vtr_bumblebee_xb3` package inside `extra` folder. (For Stereo Camera version only)
 
 #### Stereo SURF-Feature-Based T&R
@@ -42,19 +41,17 @@ Launching VT&amp;R3 to use stereo camera images as input:
 Data playback for teaching a path:
 - Run these lines in a separate terminal after initializing the UI into teach mode.
   ```bash
-  # replay the first image sequence
+  # replay the first ros2 bag
   source ${VTRSRC}/extra/install/setup.bash
-  # ros2 run vtr_bumblebee_xb3 BumblebeeReplay <dataset directory>                          <topic>   <manual scrub> <start> <end> <replay rate> <sequence>
-  ros2 run vtr_bumblebee_xb3 BumblebeeReplay   ${VTRDATA}/utias_20210412_camera_vtr_storage front_xb3 false          900     3500  1             0
+  ros2 bag play ${VTRDATA}/utias_20210921_ros2bag/rosbag2_2021_09_21-16_25_56
   ```
 
 Data playback for repeating a path:
 - Run these lines in a separate terminal after teaching a path, entering repeat mode, and specifying repeat waypoints.
   ```bash
-  # replay the second image sequence
+  # replay the second ros2 bag
   source ${VTRSRC}/extra/install/setup.bash
-  # ros2 run vtr_bumblebee_xb3 BumblebeeReplay <dataset directory>                          <topic>   <manual scrub> <start> <end> <replay rate> <sequence>
-  ros2 run vtr_bumblebee_xb3 BumblebeeReplay   ${VTRDATA}/utias_20210412_camera_vtr_storage front_xb3 false          900     3500  1             1
+  ros2 bag play ${VTRDATA}/utias_20210921_ros2bag/rosbag2_2021_09_21-16_28_53
   ```
 
 - Terminate VT&amp;R3 (`Ctrl-C` once in terminal)
@@ -71,17 +68,17 @@ Launching VT&amp;R3 to use LiDAR point-clouds as input:
 Data playback for teaching a path:
 - Run these lines in a separate terminal after initializing the UI into teach mode.
   ```bash
-  # replay the first rosbag
+  # replay the first ros2 bag
   source ${VTRSRC}/main/install/setup.bash
-  ros2 bag play ${VTRDATA}/utias_20210812_lidar_rosbag/rosbag2_2021_08_12-20_02_12
+  ros2 bag play ${VTRDATA}/utias_20210921_ros2bag/rosbag2_2021_09_21-16_25_56
   ```
   
 Data playback for repeating a path:
 - Run these lines in a separate terminal after teaching a path, entering repeat mode, and specifying repeat waypoints.
   ```bash
-  # replay the second rosbag
+  # replay the second ros2 bag
   source ${VTRSRC}/main/install/setup.bash
-  ros2 bag play ${VTRDATA}/utias_20210812_lidar_rosbag/rosbag2_2021_08_12-20_14_20
+  ros2 bag play ${VTRDATA}/utias_20210921_ros2bag/rosbag2_2021_09_21-16_28_53
   ```
   
 - Terminate VT&amp;R3 (`Ctrl-C` once in terminal)

@@ -35,6 +35,7 @@ In addition, you must first:
 
 Launching VT&amp;R3 to use stereo camera images as input:
   ```bash
+  # launch command
   tmuxp load ${VTRSRC}/launch/offline_bumblebee_grizzly.launch.yaml
   ```
 

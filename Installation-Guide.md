@@ -200,7 +200,7 @@ sudo apt install -y ros-<distro:foxy/galactic>-test-msgs  # given that ROS2 Foxy
 If you are working with robots or sensors that are ROS1 but not ROS2 enabled, also install ROS1 Noetic following instructions [here](http://wiki.ros.org/noetic/Installation) (install binary packages or build from source). [ros1_bridge](https://github.com/ros2/ros1_bridge) is required to pass messages between ROS1 and ROS2, which can be [built from source](https://github.com/ros2/ros1_bridge) or installed from Debian packages
 
 ```bash
-sudo apt install -y ros-<distro:foxy/galactic>-ros1-bridge  # given that ROS2 Foxy is also installed from Debian packages
+sudo apt install -y ros-<distro:foxy/galactic>-ros1-bridge  # given that ROS2 Foxy/Galactic is also installed from Debian packages
 ```
 
 ### Install dependencies from ROS2 packages

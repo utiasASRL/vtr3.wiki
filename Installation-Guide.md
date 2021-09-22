@@ -189,18 +189,18 @@ sudo make install  # copy libraries to /usr/local/[lib, include]
 export LD_LIBRARY_PATH=/usr/local/opencv_cuda/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}  # put this in bashrc, note that the path should match CMAKE_INSTALL_PREFIX
 ```
 
-### Install [ROS2 Foxy](https://www.ros.org/) (and optionally ROS1 Noetic+ros1_bridge)
+### Install [ROS2 Foxy/Galactic](https://www.ros.org/) (and optionally ROS1 Noetic+ros1_bridge)
 
-Follow [this page](https://docs.ros.org/en/foxy/Installation.html) to install ROS2 Foxy binary packages or build from source. For Debian package installation, the `test_msgs` package needs to be installed manually
+Install ROS2 [Foxy](https://docs.ros.org/en/foxy/Installation.html)/[Galactic](https://docs.ros.org/en/galactic/Installation.html) binary packages or build from source. For Debian package installation, the `test_msgs` package needs to be installed manually
 
 ```bash
-sudo apt install -y ros-foxy-test-msgs  # given that ROS2 Foxy is also installed from Debian packages
+sudo apt install -y ros-<distro:foxy/galactic>-test-msgs  # given that ROS2 Foxy/Galactic is also installed from Debian packages
 ```
 
-If you are working with robots or sensors that are ROS1 but not ROS2 enabled, also install ROS1 Noetic following instructions [here](http://wiki.ros.org/noetic/Installation) (install binary packages or build from source). [ros1_bridge](https://github.com/ros2/ros1_bridge/tree/foxy) is required to pass messages between ROS1 and ROS2, which can be [built from source](https://github.com/ros2/ros1_bridge/tree/foxy) or installed from Debian packages
+If you are working with robots or sensors that are ROS1 but not ROS2 enabled, also install ROS1 Noetic following instructions [here](http://wiki.ros.org/noetic/Installation) (install binary packages or build from source). [ros1_bridge](https://github.com/ros2/ros1_bridge) is required to pass messages between ROS1 and ROS2, which can be [built from source](https://github.com/ros2/ros1_bridge) or installed from Debian packages
 
 ```bash
-sudo apt install -y ros-foxy-ros1-bridge  # given that ROS2 Foxy is also installed from Debian packages
+sudo apt install -y ros-<distro:foxy/galactic>-ros1-bridge  # given that ROS2 Foxy is also installed from Debian packages
 ```
 
 ### Install dependencies from ROS2 packages

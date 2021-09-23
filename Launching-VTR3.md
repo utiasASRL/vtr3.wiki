@@ -12,9 +12,10 @@ A comprehensive video tutorial was created to get new users familiar with the Us
 - Load and initialize pose graphs from previous driving sessions
 
 __EMBED VIDEO TUTORIAL HERE__ 
+[![Everything Is AWESOME](https://drive.google.com/file/d/1JMZMXaJlumSoCOBLzdvGWefGV7OJSeJd/view?usp=sharing)](https://www.youtube.com/watch?v=qM8b89Jftv4)
 
-
-We also have some supplementary tutorials specific for the offline versions of [Stereo SURF-Feature-Based T&amp;R](https://drive.google.com/file/d/12OkMyHeFCCE6MkJDMRz89GfIJI7xFtJA/view?usp=sharing) and [LiDAR Point-Cloud-Based T&amp;R](https://drive.google.com/file/d/19xbPbynoPbpjamt2RJ0-OfQGhCUmqRqE/view?usp=sharing) which may be useful for seeing data playback sequencing.
+We also have some supplementary tutorials specific for the offline versions of [Stereo SURF-Feature-Based T&amp;R](https://drive.google.com/file/d/16LJa9N57bTkDeEL90D7CliiDgkvBFi1C/view?usp=sharing) and [LiDAR Point-Cloud-Based T&amp;R](https://drive.google.com/file/d/1JoUQFCaGD6I0egE4CGTMnAJjPPh4XN6I/view?usp=sharing).
+Please note the offline data was recorded manually and as such the path tracking may not function correctly.
 
 
 ### Offline Mode

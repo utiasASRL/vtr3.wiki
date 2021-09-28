@@ -1,4 +1,4 @@
-TODO: Yuchen, Mona, Jordy
+**Note: This section is still under construction and may not be consistent with the latest codebase state.**
 
 VT&amp;R3 is a navigation system designed to enable **long-range** and and **long-term** autonomous route-following in unstructured, three-dimensional (3D) environment using on-board computation resources and sensors such as stereo-camera, LiDAR, RaDAR and/or GPS. As suggested by its name, VT&amp;R3 mainly involves two phases: the **teach** phase and the **repeat** phase.
 
@@ -85,8 +85,10 @@ During path following at the repeat phase, the state estimator is given a sequen
 
 ![localization chain](figs/loc-chain.png)
 
-We use a ‘tree’ model to name vertices in the chain, going from the trunk vertex (defined as the closest vertex spatially on the privileged path), through the branch (the closest vertex on the privileged path with a successfully MLESAC estimated transform to the current path), twig (the corresponding vertex to the branch on the current path) and leaf (latest live vertex) vertices.
+We use a ‘tree’ model to name vertices in the chain, going from the trunk vertex (defined as the closest vertex spatially on the privileged path), through the branch (the closest vertex on the privileged path with a successfully estimated transform to the current path), twig (the corresponding vertex to the branch on the current path) and leaf (latest live vertex) vertices.
 
 ## Web-Based Graphical User Interface
 
-## (TODO: Jordy) Path Tracker
+Please have a look at the turorials in [Launching VTR3](./Launching-VTR3) for how to use the GUI.
+
+## Path Tracker

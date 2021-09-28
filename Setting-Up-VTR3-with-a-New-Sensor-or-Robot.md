@@ -1,3 +1,6 @@
+Coming soon.
+
+<!--
 ## (TODO: Sherry, Yuchen) Sensor
 
 Stereo camera
@@ -14,3 +17,4 @@ LiDAR
 ## (TODO: Yuchen, Jordy) Robot
 
 - how to use xacro to specify frames: sensor frame, control frame, etc
+-->

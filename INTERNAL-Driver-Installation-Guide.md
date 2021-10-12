@@ -12,8 +12,8 @@ mkdir -p ${VTRDEPS}/vtr3_drivers && cd $_
 git clone git@github.com:utiasASRL/vtr3_drivers.git .
 git submodule update --init --remote
 
-# source the ROS2 workspace with necessary dependencies installed
-source ${VTRDEPS}/vtr_ros2_deps/install/setup.bash
+# source the ROS2 workspace
+source /opt/ros/galactic/setup.bash  # NOTE: use this command if you have installed all ROS2 packages from Debian
 
 # build and install drivers
 cd ${VTRDEPS}/vtr3_drivers/ros2

@@ -206,6 +206,12 @@ sudo apt install -y ros-<distro:foxy/galactic>-ros1-bridge  # given that ROS2 Fo
 ### Install dependencies from ROS2 packages
 
 ```bash
+## install from Debian packages
+sudo apt install -y ros-<distro:foxy/galactic>-xacro  # for robot descriptions
+sudo apt install -y ros-<distro:foxy/galactic>-vision-opencv  # for camera T&R
+sudo apt install -y ros-<distro:foxy/galactic>-perception-pcl ros-<distro:foxy/galactic>-pcl-ros  # for lidar T&R
+
+## OR install from source if preferred
 mkdir -p ${VTRDEPS}/vtr_ros2_deps/src
 # xacro (for robot descriptions)
 cd ${VTRDEPS}/vtr_ros2_deps/src
@@ -229,7 +235,7 @@ cd ros2_perception_pcl
 git checkout 2.2.0
 # install all
 cd ${VTRDEPS}/vtr_ros2_deps
-source /opt/ros/foxy/setup.bash  # source ros2 workspace first, e.g. for Debian package install
+source /opt/ros/galactic/setup.bash  # source ros2 workspace first, e.g. for Debian package install
 colcon build --symlink-install
 source ${VTRDEPS}/vtr_ros2_deps/install/setup.bash  # source the overlayed workspace
 ```
@@ -246,8 +252,8 @@ ASRL students please follow instructions on [this page](INTERNAL-Driver-Installa
 Our [sample datasets](VTR3-Sample-Datasets) for VT&amp;R3 are collected using the UTIAS Grizzly platform equipped with a Waymo Honeycomb LiDAR and a [FLIR Bumblebee XB3](https://www.flir.ca/support/products/bumblebee-xb3-firewire/#Overview) stereo camera. To use these datasets, it is necessary to install the UTIAS Grizzly description packages in [this directory](https://github.com/utiasASRL/vtr3/tree/main/robots/ros2/).
 
 ```bash
-# source the ROS2 workspace with necessary dependencies installed
-source ${VTRDEPS}/vtr_ros2_deps/install/setup.bash  # this is an example command, not necessarily the one you would use
+# source the ROS2 workspace
+source /opt/ros/galactic/setup.bash  # this is an example command, not necessarily the one you would use
 
 # install UTIAS Grizzly description packages
 cd ${VTRSRC}/robots/ros2

@@ -279,20 +279,4 @@ npm --prefix ${VTRUI} install ${VTRUI}
 npm --prefix ${VTRUI} run build
 ```
 
-### Build and install VT&amp;R3 add-ons
-
-These additional ROS2 packages are mainly used for testing and running VT&amp;R3 offline with datasets. The [vtr_bumblebee_xb3](https://github.com/utiasASRL/vtr3/tree/main/extra/src/vtr_bumblebee_xb3) package converts stereo image output from the pgr_triclop library to VT&amp;R3 expected input format.
-
-Source the ROS2 workspace with VT&amp;R3 plus drivers and robot packages installed
-
-```bash
-# source the ROS2 workspaces with VTR3, drivers and robot description packages installed
-source ${VTRSRC}/main/install/setup.bash
-
-# build and install add-ons
-cd ${VTRSRC}/extra
-colcon build --symlink-install
-source ${VTRSRC}/extra/install/setup.bash
-```
-
 After installing VT&amp;R3, the in-source documentation can be accessed by opening the `index.html` at `main/install/vtr_documentation/docs/html/index.html` in the browser.

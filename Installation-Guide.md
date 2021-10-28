@@ -27,7 +27,7 @@ The following environment variables are assumed present so that files and data c
 export VTRROOT=~/ASRL  # (INTERNAL default) root directory of VTR3 (this variable only initializes the following variables and will not be used anywhere else)
 # you can change the following directories to anywhere appropriate
 export VTRSRC=${VTRROOT}/vtr3        # source code of VTR3 (this repo)
-export VTRDEPS=${VTRROOT}/workspace  # system dependencies of VTR3
+export VTRDEPS=${VTRROOT}/deps       # system dependencies of VTR3
 export VTRVENV=${VTRROOT}/venv       # python dependencies of VTR3 (not used at the moment)
 export VTRDATA=${VTRROOT}/data       # datasets for VTR3
 export VTRTEMP=${VTRROOT}/temp       # temporary data directory for testing
@@ -52,7 +52,7 @@ If the default values above are used, the final directory structure should look 
     |- launch            tmuxp launch files
     |- main              main VTR3 ROS2 packages
     |- robots            example robot description packages
-  |- workspace         system dependencies source code and installation
+  |- deps              system dependencies source code and installation
     |- opencv            opencv source code cloned from GitHub, installed to /usr/local/opencv_cuda/[lib,bin]
     |- opencv_contrib    opencv contrib source code cloned from GitHub, installed together with opencv
     |- proj              PROJ source code cloned from GitHub, installed to /usr/local/[lib,bin]

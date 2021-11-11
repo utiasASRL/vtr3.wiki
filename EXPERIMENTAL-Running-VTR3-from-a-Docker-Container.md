@@ -3,7 +3,7 @@ Instructions below install and run VTR3 in a Docker container.
 Build docker image with all dependency installed. The following command sets up user and group ids so that you can run the container using the same user id and group id as the host machine instead of root.
 
 ```bash
-cd ${VTR_SRC}
+cd ${VTRSRC}
 docker build -t vtr3 \
   --build-arg USERID=$(id -u) \
   --build-arg GROUPID=$(id -g) \

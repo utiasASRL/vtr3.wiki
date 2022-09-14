@@ -1,0 +1,60 @@
+## Sensor & Robot
+
+We try to design our navigation algorithms to be generalizable to a wide variety of robots and sensors. Have a look at our VT&amp;R3 papers for what sensors and robots we have used. This guide focuses on installing the VT&amp;R3 navigation system, which communicates with sensors and robots via ROS2 interfaces. You are responsible for setting up your own sensors and robots.
+
+## Directory Structure
+
+The following environment variables and their respective directories are assumed present. Feel free to change them to your own preference.
+
+```bash
+export VTRROOT=~/ASRL  # (INTERNAL default) root directory of VTR3 (this variable only initializes the following variables and will not be used anywhere else)
+export VTRSRC=${VTRROOT}/vtr3        # source code of VTR3 (this repo)
+export VTRDEPS=${VTRROOT}/deps       # system dependencies of VTR3
+export VTRDATA=${VTRROOT}/data       # datasets for VTR3
+export VTRTEMP=${VTRROOT}/temp       # temporary data directory for testing
+```
+
+You must create these directories in your system. Clone this repository (including its submodules) into `VTRSRC`.
+
+## System Dependencies
+
+This [Dockerfile](https://github.com/utiasASRL/vtr3/blob/main/Dockerfile) can be used as a reference for installing the system dependencies. The easy way is to create a Docker image from this Dockerfile and then install VT&amp;R3 in a container. Note that you must change the [environment variables](https://github.com/utiasASRL/vtr3/blob/main/Dockerfile#L27-L31) in the Dockerfile to match your own setup above. You can build the Docker image using the following example command:
+
+```bash
+docker build -t vtr3 \
+  --build-arg USERID=$(id -u) \
+  --build-arg GROUPID=$(id -g) \
+  --build-arg USERNAME=$(whoami) \
+  --build-arg HOMEDIR=${HOME} .
+```
+
+You can then run the Docker image using the following example command:
+
+```bash
+docker run -it --name vtr3 \
+  --privileged \
+  --network=host \
+  --gpus all \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v ${HOME}:${HOME}:rw \
+  vtr3
+```
+
+## Installing VT&amp;R3
+
+Inside Docker container:
+
+```bash
+# source the ROS2 workspace
+source /opt/ros/galactic/setup.bash
+
+# build and install VTR3 packages
+cd ${VTRSRC}/main
+colcon build --symlink-install
+
+# build VTR3 web-based GUI
+VTRUI=${VTRSRC}/main/src/vtr_gui/vtr_gui/frontend/vtr-gui
+npm --prefix ${VTRUI} install ${VTRUI}
+npm --prefix ${VTRUI} run build
+```

@@ -14,7 +14,7 @@ export VTRDATA=${VTRROOT}/data       # datasets for VTR3
 export VTRTEMP=${VTRROOT}/temp       # temporary data directory for testing
 ```
 
-You must create these directories in your system. Clone this repository (including its submodules) into `VTRSRC`.
+You must create these directories in your system. Clone this repository **and its submodules** into `VTRSRC`.
 
 ## System Dependencies
 

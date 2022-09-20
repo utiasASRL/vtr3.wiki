@@ -4,8 +4,8 @@ This page provides an offline demo of VT&R3 using data from a Waymo Honeycomb Li
 
 Prerequisites
 
-- [Install VT&R3](./New-Installation-Guide.md)
-- [Download sample datasets](./VTR3-Sample-Datasets.md) - download the `utias_20210921_ros2bag` dataset.
+- [Install VT&R3](./New-Installation-Guide)
+- [Download sample datasets](./VTR3-Sample-Datasets) - download the `utias_20210921_ros2bag` dataset.
 
 Follow [this video](https://drive.google.com/file/d/1JoUQFCaGD6I0egE4CGTMnAJjPPh4XN6I/view?usp=sharing). Commands are provided below. Note that, if you install VT&R3 in a docker container, then all commands should be run inside the container.
 

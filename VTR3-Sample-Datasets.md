@@ -5,4 +5,4 @@ Some datasets can be downloaded from [here](https://drive.google.com/drive/folde
   |- utias_20210921_ros2bag
 ```
 
-These datasets are collected at UTIAS campus using a Clearpath Grizzly vehicle equipped with a Waymo Honeycomb LiDAR and a Bumblebee XB3 stereo camera.
+These datasets are collected at the UTIAS campus using a Clearpath Grizzly UGV equipped with a Waymo Honeycomb LiDAR and a Bumblebee XB3 stereo camera.

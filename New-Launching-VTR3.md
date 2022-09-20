@@ -12,5 +12,5 @@ A comprehensive video tutorial was created to get new users familiar with the Us
 - Load and initialize pose graphs from previous driving sessions
 
 
-We also have some supplementary tutorials specific for the offline versions of [Lidar Teach and Repeat](./Lidar-Teach-and-Repeat.md).
+We also have some supplementary tutorials specific for the offline versions of [Lidar Teach and Repeat](./Lidar-Teach-and-Repeat).
 Please note the offline data was recorded manually and as such the path tracking may not function correctly.

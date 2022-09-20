@@ -1,5 +1,3 @@
-## Lidar Teach and Repeat
-
 This page provides an offline demo of VT&R3 using data from a Waymo Honeycomb Lidar for teach and repeat navigation.
 
 Prerequisites

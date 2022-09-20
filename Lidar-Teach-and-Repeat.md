@@ -7,7 +7,7 @@ Prerequisites
 - [Install VT&R3](./New-Installation-Guide)
 - [Download sample datasets](./VTR3-Sample-Datasets) - download the `utias_20210921_ros2bag` dataset.
 
-Follow [this video](https://youtu.be/ytx-mLOkqdY). Commands are provided below. Note that, if you install VT&R3 in a docker container, then all commands should be run inside the container.
+Follow [this video](https://drive.google.com/file/d/1OD7PVWEFI_sQPV0rNTxj6gJ5maLo9rzQ/view?usp=sharing). Commands are provided below. Note that, if you install VT&R3 in a docker container, then all commands should be run inside the container.
 
 ```bash
 tmuxp load ${VTRSRC}/launch/offline_honeycomb_grizzly.launch.yaml

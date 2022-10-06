@@ -21,9 +21,9 @@ colcon build --symlink-install
 source ${VTRDEPS}/vtr3_drivers/ros2/install/setup.bash
 
 # build and install robot description packages
-cd ${VTRSRC}/robots/ros2
+cd ${VTRSRC}/robots
 colcon build --symlink-install
-source ${VTRSRC}/robots/ros2/install/setup.bash
+source ${VTRSRC}/robots/install/setup.bash
 ```
 
 Now you should proceed to install VT&amp;R3 packages and add-ons.

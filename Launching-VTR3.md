@@ -64,7 +64,7 @@ Data playback for repeating a path:
 Launching VT&amp;R3 to use LiDAR point-clouds as input:
   ```bash
   # launch command
-  tmuxp load ${VTRSRC}/launch/offline_honeycomb_grizzly.launch.yaml
+  tmuxp load ${VTRSRC}/main/launch/offline_honeycomb_grizzly.launch.yaml
   ```
   
 Data playback for teaching a path:
@@ -90,13 +90,23 @@ Data playback for repeating a path:
 #### Grizzly Connection and Control
 
 Perform the following steps to start driving Grizzly manually. Steps marked with "\*" should be done with help from a lab mate during first attempt.
-
-- \*Turn on Grizzly and [configure Grizzly network](https://docs.google.com/document/d/1cEl4yywMoPAmXSkztuviJ0WbO6gnxGhJlt47_H44oBc/edit?usp=sharing).
-- \*Connect Grizzly computer (via the ethernet cable) and XBox controller (via usb) to your laptop.
+- \* Unplug Grizzly from wall charger
+- \* Ensure 2 e-stops are active
+- \* Turn on red power switch, set key to run
+- \* Close panel
+- \* [Configure Grizzly network](https://docs.google.com/document/d/1cEl4yywMoPAmXSkztuviJ0WbO6gnxGhJlt47_H44oBc/edit?usp=sharing).
+- \*Connect Grizzly computer (via the blue ethernet cable) and XBox controller (via usb) to your laptop.
 - Use [grizzly_control.launch.yaml](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/launch/grizzly_control.launch.yaml) to start a tmux session that passes commands from the XBox controller to Grizzly, by opening a new terminal and inputing the following command. \*You will be asked to input Grizzly computer's password at the bottom pane. Ask a lab mate for password and controller key mappings.
   ```bash
-  tmuxp load ${VTRSRC}/launch/grizzly_control.launch.yaml
+  tmuxp load ${VTRSRC}/main/launch/grizzly_control.launch.yaml
   ```
+E-stop remote:
+To enable the remote, the Grizzly's e-stop remote must be connected.
+To pair
+- Press and hold green button until the light is green
+- Press release twice
+- Press green button until the light flashes
+If the light is red, the battery is dead and must be replaced.
 
 You should now be able to drive Grizzly manually (when emergency stop is released). Always keep the tmux session (launched by [grizzly_control.launch.yaml](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/launch/grizzly_control.launch.yaml)) on while running (Stereo/LiDAR) VT&R3.
 
@@ -110,20 +120,21 @@ Connect the Bumblebee XB3 camera (via usb-c) to your machine. (You may be asked 
 tmuxp load ${VTRSRC}/launch/online_bumblebee_grizzly.launch.yaml
 ```
 
-You should now be able to use VT&R3 same as in offline mode with datasets.
+You should now be able to use VT&R3 the same as in offline mode with datasets.
 
 #### LiDAR Point-Cloud-Based T&R
 
-Connect the Honeycomb LiDAR (ethernet-usb) to your machine. Use `honeycomb.launch.yaml` to turn on the sensor, which will then publish point-clouds as ROS1 and ROS2 messages (ros1_bridge is launched alongside).
+Connect the Honeycomb LiDAR (yellow ethernet-usb) to your machine. Use `honeycomb.launch.yaml` to turn on the sensor, which will then publish point-clouds as ROS1 and ROS2 messages (ros1_bridge is launched alongside).
 
 ```bash
 tmuxp load ${VTRSRC}/launch/honeycomb.launch.yaml
 ```
 
-Use `online_honeycomb_grizzly.launch.yaml` to launch VT&amp;R3. The web UI should start automatically.
+Use `online_honeycomb_grizzly.launch.yaml` to launch VT&amp;R3.
+Open a web-browser and navigate to [localhost:5200](localhost:5200)
 
 ```bash
-tmuxp load ${VTRSRC}/launch/online_honeycomb_grizzly.launch.yaml
+tmuxp load ${VTRSRC}/main/launch/online_honeycomb_grizzly.launch.yaml
 ```
 
-You should now be able to use VT&R3 same as in offline mode with dataset.
+You should now be able to use VT&R3 the same as in offline mode with dataset.

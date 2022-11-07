@@ -7,7 +7,7 @@ Welcome to the VT&amp;R3 wiki!
 
 ## Installation
 
-- [Installation Guide](Installation-Guide)
+- [Installation Guide](New-Installation-Guide)
 - [(INTERNAL) Driver Installation Guide](INTERNAL-Driver-Installation-Guide)
 
 ## Getting Started

@@ -1,30 +1,22 @@
 Welcome to the VT&amp;R3 wiki!
 
-## Overview and Introduction
+## Introduction
 
-- [Introduction to VT&amp;R3](Introduction-to-VTR3)
+- [Conceptual Design (Yuchen Wu's MASc Thesis Chapter 2)](http://asrl.utias.utoronto.ca/~tdb/bib/wu_masc22.pdf)
 - [Related Research](Related-Research)
 
-## Installation
+## [Installation](Installation)
 
-- [Installation Guide](New-Installation-Guide)
-- [(INTERNAL) Driver Installation Guide](INTERNAL-Driver-Installation-Guide)
+## [Getting Started](Getting-Started)
 
-## Getting Started
-
-- [Launching VT&amp;R3](Launching-VTR3)
-- [Setting Up VT&amp;R3 with a New Sensor or Robot](Setting-Up-VTR3-with-a-New-Sensor-or-Robot)
-
-## Datasets
-
-- [VT&amp;R3 Sample Datasets](VTR3-Sample-Datasets)
+## [Demo Datasets](VTR3-Sample-Datasets)
 
 ## Tutorials for Extending VT&amp;R3
 
 - [Creating a New Data Processing Pipeline](Creating-a-New-Data-Processing-Pipeline)
 
-## Development Guidelines
+## Development
 
-- [Debug Mode and Unit Testing](Debug-Mode-and-Unit-Testing)
-- [Coding Style](Coding-Style)
-- [Contributing to VT&amp;R3](Contributing-Guide)
+- Use yapf/clang to format your code. Config files are provided in the root directory.
+- Place the license header at the top of each source file.
+- Follow C++/Python/Javascript best practices.

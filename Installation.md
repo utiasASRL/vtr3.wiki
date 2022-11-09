@@ -13,7 +13,7 @@ export VTRDATA=${VTRROOT}/data  # datasets
 export VTRTEMP=${VTRROOT}/temp  # default output directory
 ```
 
-You must create these directories in your system.
+Make sure these directories exist.
 
 ```bash
 mkdir -p ${VTRSRC} ${VTRDATA} ${VTRTEMP}
@@ -50,7 +50,7 @@ docker run -it --name vtr3 \
   vtr3
 ```
 
-## Installing VT&amp;R3
+## Building VT&amp;R3
 
 Inside Docker container:
 

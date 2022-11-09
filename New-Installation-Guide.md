@@ -7,14 +7,17 @@ We try to design our navigation algorithms to be generalizable to a wide variety
 The following environment variables and their respective directories are assumed present. Feel free to change them to your own preference.
 
 ```bash
-export VTRROOT=~/ASRL/vtr3      # (INTERNAL default) root directory of VTR3
-export VTRSRC=${VTRROOT}/src    # source code of VTR3 (this repo)
-export VTRDEPS=${VTRROOT}/deps  # system dependencies of VTR3
-export VTRDATA=${VTRROOT}/data  # datasets for VTR3
-export VTRTEMP=${VTRROOT}/temp  # temporary data directory for testing
+export VTRROOT=~/ASRL/vtr3      # (INTERNAL default) root directory
+export VTRSRC=${VTRROOT}/src    # source code (this repo)
+export VTRDATA=${VTRROOT}/data  # datasets
+export VTRTEMP=${VTRROOT}/temp  # default output directory
 ```
 
 You must create these directories in your system.
+
+```bash
+mkdir -p ${VTRSRC} ${VTRDATA} ${VTRTEMP}
+```
 
 Clone this repository **and its submodules** into `VTRSRC`:
 
@@ -53,7 +56,7 @@ Inside Docker container:
 
 ```bash
 # source the ROS2 workspace
-source /opt/ros/galactic/setup.bash
+source /opt/ros/humble/setup.bash
 
 # build and install VTR3 packages
 cd ${VTRSRC}/main

@@ -11,9 +11,7 @@ Welcome to the VT&amp;R3 wiki!
 
 ## [Demo Datasets](VTR3-Sample-Datasets)
 
-## Tutorials for Extending VT&amp;R3
-
-- [Creating a New Data Processing Pipeline](Creating-a-New-Data-Processing-Pipeline)
+## Tutorials
 
 ## Development
 

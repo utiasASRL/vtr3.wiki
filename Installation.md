@@ -27,7 +27,7 @@ git clone --recurse-submodules  git@github.com:utiasASRL/vtr3.git ${VTRSRC}
 
 ## System Dependencies
 
-This [Dockerfile](https://github.com/utiasASRL/vtr3/blob/main/Dockerfile) can be used as a reference for installing the system dependencies. The easy way is to create a Docker image from this Dockerfile and then install VT&amp;R3 in a container. Note that you must change the [environment variables](https://github.com/utiasASRL/vtr3/blob/main/Dockerfile#L27-L31) in the Dockerfile to match your own setup above. You can build the Docker image using the following example command:
+This [Dockerfile](https://github.com/utiasASRL/vtr3/blob/main/Dockerfile) can be used as a reference for installing the system dependencies. The easy way is to create a Docker image from this Dockerfile and then install VT&amp;R3 in a container. Note that you must change the [environment variables](https://github.com/utiasASRL/vtr3/blob/main/Dockerfile#L27-L30) in the Dockerfile to match your own setup above. You can build the Docker image using the following example command:
 
 ```bash
 cd ${VTRSRC}

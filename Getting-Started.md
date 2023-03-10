@@ -34,6 +34,7 @@ Launching VT&amp;R3 to use LiDAR point-clouds as input:
 # launch command
 tmuxp load ${VTRSRC}/launch/offline_honeycomb_grizzly.launch.yaml
 ```
+Open the UI in browser at [localhost:5200](http://localhost:5200)
 
 Data playback for teaching a path:
 

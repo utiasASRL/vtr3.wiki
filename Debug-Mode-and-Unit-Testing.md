@@ -1,6 +1,3 @@
-Coming soon.
-
-<!--
 ## Build in debug mode
 
 ```bash
@@ -20,4 +17,3 @@ State estimation in VT&R (odometry, mapping and localization) can be built to ru
 add_definitions(-DVTR_DETERMINISTIC)  # disable multi-threading in VTR state estimation and force any GPU job to run deterministically
 add_definitions(-DSTEAM_DEFAULT_NUM_OPENMP_THREADS=1)  # disable multi-threading in STEAM
 ```
--->

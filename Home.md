@@ -11,7 +11,6 @@ Welcome to the VT&amp;R3 wiki!
 
 ## [Demo Datasets](VTR3-Sample-Datasets)
 
-## Tutorials
 
 ## Development
 

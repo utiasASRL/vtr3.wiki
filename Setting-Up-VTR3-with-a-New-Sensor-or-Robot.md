@@ -19,7 +19,7 @@ Additionally, you may wish to rename the `camera_frame`.
 - how to use xacro to specify frames: sensor frame, control frame, etc
 -->
 
-LiDAR
+## LiDAR
 Any LiDAR sensor that generates `sensor_msgs/msg/PointCloud2` should be compatible with the system.
 So far, we have used Velodyne HDL-64, VLP-32, and AlphaPrime as well as Ouster OS1, and Waymo Honeycomb.
 

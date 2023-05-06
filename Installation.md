@@ -47,6 +47,7 @@ docker run -it --name vtr3 \
   -e DISPLAY=$DISPLAY \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
   -v ${VTRROOT}:${VTRROOT}:rw \
+  -v /dev:/dev \
   vtr3
 ```
 

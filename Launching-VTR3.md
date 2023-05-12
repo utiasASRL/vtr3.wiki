@@ -95,7 +95,7 @@ Perform the following steps to start driving Grizzly manually. Steps marked with
 - \* Turn on red power switch, set key to run
 - \* Close panel
 - \* [Configure Grizzly network](https://docs.google.com/document/d/1cEl4yywMoPAmXSkztuviJ0WbO6gnxGhJlt47_H44oBc/edit?usp=sharing).
-- \*Connect Grizzly computer (via the blue ethernet cable) and XBox controller (via usb) to your laptop.
+- \*Connect Grizzly computer (via the yellow ethernet cable) and XBox controller (via usb) to your laptop.
 - Use [grizzly_control.launch.yaml](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/launch/grizzly_control.launch.yaml) to start a tmux session that passes commands from the XBox controller to Grizzly, by opening a new terminal and inputing the following command. \*You will be asked to input Grizzly computer's password at the bottom pane. Ask a lab mate for password and controller key mappings.
   ```bash
   tmuxp load ${VTRSRC}/main/launch/grizzly_control.launch.yaml
@@ -124,7 +124,7 @@ You should now be able to use VT&R3 the same as in offline mode with datasets.
 
 #### LiDAR Point-Cloud-Based T&R
 
-Connect the Honeycomb LiDAR (yellow ethernet-usb) to your machine. Use `honeycomb.launch.yaml` to turn on the sensor, which will then publish point-clouds as ROS1 and ROS2 messages (ros1_bridge is launched alongside).
+Connect the Honeycomb LiDAR (blue ethernet-usb) to your machine. Use `honeycomb.launch.yaml` to turn on the sensor, which will then publish point-clouds as ROS1 and ROS2 messages (ros1_bridge is launched alongside).
 
 ```bash
 tmuxp load ${VTRSRC}/launch/honeycomb.launch.yaml

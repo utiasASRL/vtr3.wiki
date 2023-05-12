@@ -130,11 +130,14 @@ Connect the Honeycomb LiDAR (blue ethernet-usb) to your machine. Use `honeycomb.
 tmuxp load ${GRIZZLY}/launch/honeycomb.launch.yaml
 ```
 
+If VTR&R has been installed using docker, open the vtr3 docker image
+and run. 
+
 Use `online_honeycomb_grizzly.launch.yaml` to launch VT&amp;R3.
 Open a web-browser and navigate to [localhost:5200](localhost:5200)
 
 ```bash
-tmuxp load ${VTRSRC}/main/launch/online_honeycomb_grizzly.launch.yaml
+tmuxp load ${VTRSRC}/launch/online_honeycomb_grizzly.launch.yaml
 ```
 
 You should now be able to use VT&R3 the same as in offline mode with dataset.

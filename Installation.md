@@ -46,6 +46,7 @@ docker run -it --name vtr3 \
   --privileged \
   --network=host \
   --ipc=host \
+  --gpus=all \
   -e DISPLAY=$DISPLAY \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
   -v ${VTRROOT}:${VTRROOT}:rw \

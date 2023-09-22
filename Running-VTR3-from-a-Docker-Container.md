@@ -21,3 +21,12 @@ docker run -it --rm --name vtr3 \
   -e DISPLAY=$DISPLAY \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
 ```
+
+Once you've created a docker container, you can access it later with
+
+```
+docker start vtr3
+docker exec -it vtr3 bash
+```
+
+If you have multiple containers, change `vtr3` to the name of your container.

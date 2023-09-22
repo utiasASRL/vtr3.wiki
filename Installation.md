@@ -5,6 +5,7 @@ We try to design our navigation algorithms to be generalizable to a wide variety
 ## Directory Structure
 
 The following environment variables and their respective directories are assumed present. Feel free to change them to your own preference.
+These should be appended to the end of `~/.bashrc`
 
 ```bash
 export VTRROOT=~/ASRL/vtr3      # (INTERNAL default) root directory

@@ -8,16 +8,17 @@ The following environment variables and their respective directories are assumed
 These should be appended to the end of `~/.bashrc`
 
 ```bash
-export VTRROOT=~/ASRL/vtr3      # (INTERNAL default) root directory
-export VTRSRC=${VTRROOT}/src    # source code (this repo)
-export VTRDATA=${VTRROOT}/data  # datasets
-export VTRTEMP=${VTRROOT}/temp  # default output directory
+export VTRROOT=~/ASRL/vtr3         # (INTERNAL default) root directory
+export VTRSRC=${VTRROOT}/src       # source code (this repo)
+export VTRDATA=${VTRROOT}/data     # datasets
+export VTRTEMP=${VTRROOT}/temp     # default output directory
+export VTRMODELS=${VTRROOT}/models # .pt models for TorchScript
 ```
 
 Make sure these directories exist.
 
 ```bash
-mkdir -p ${VTRSRC} ${VTRDATA} ${VTRTEMP}
+mkdir -p ${VTRSRC} ${VTRDATA} ${VTRTEMP} ${VTRMODELS}
 ```
 
 Clone this repository **and its submodules** into `VTRSRC`:

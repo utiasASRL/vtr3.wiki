@@ -96,7 +96,7 @@ Perform the following steps to start driving Grizzly manually. Steps marked with
 - \* Close panel
 - \* [Configure Grizzly network](https://docs.google.com/document/d/1cEl4yywMoPAmXSkztuviJ0WbO6gnxGhJlt47_H44oBc/edit?usp=sharing).
 - \*Connect Grizzly computer (via the yellow ethernet cable) and XBox controller (via usb) to your laptop.
-- Use [grizzly_control.launch.yaml](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/launch/grizzly_control.launch.yaml) to start a tmux session that passes commands from the XBox controller to Grizzly, by opening a new terminal and inputing the following command. \*You will be asked to input Grizzly computer's password at the bottom pane. Ask a lab mate for password and controller key mappings.
+- Use [grizzly_control.launch.yaml](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/launch/grizzly_control.launch.yaml) to start a tmux session that passes commands from the XBox controller to Grizzly, by opening a new terminal outside of Docker and inputting the following command. \*You will be asked to input Grizzly computer's password at the bottom pane. Ask a lab mate for password and controller key mappings.
   ```bash
   tmuxp load ${GRIZZLY}/launch/control.launch.yaml
   ```
@@ -114,7 +114,20 @@ How it works: your machine receives commands from the XBox controller and publis
 
 #### Stereo SURF-Feature-Based T&R
 
-Connect the Bumblebee XB3 camera (via usb-c) to your machine. (You may be asked to authenticate this connection.) Use [online_bumblebee_grizzly.launch.yaml](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/launch/online_bumblebee_grizzly.launch.yaml) to launch VT&amp;R3 and wait for a few seconds. The web UI should start automatically, and you should see left&right images received from the camera.
+Connect the Bumblebee XB3 camera (via usb-c) to your machine. (You may be asked to authenticate this connection.) Use [online_bumblebee_grizzly.launch.yaml](https://github.com/utiasASRL/vtr3/blob/aae397c80642b8bc3e6089342ede4e085db9dba3/launch/online_bumblebee_grizzly.launch.yaml) to launch VT&amp;R3 and wait for a few seconds. 
+To launch the camera, open a terminal in [Docker](TODO).
+```bash
+#Compilation is only required once
+cd $GRIZZLY/ros2/vision
+source /opt/ros/humble/setup.bash
+colcon build --symlink-install
+
+
+cd $GRIZZLY
+tmuxp load launch/bumblebee.launch.yaml
+```
+
+The you should see left & right images received from the camera.
 
 ```bash
 tmuxp load ${VTRSRC}/launch/online_bumblebee_grizzly.launch.yaml

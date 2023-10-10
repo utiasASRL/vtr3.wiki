@@ -133,7 +133,7 @@ The you should see left & right images received from the camera.
 tmuxp load ${VTRSRC}/launch/online_bumblebee_grizzly.launch.yaml
 ```
 
-You should now be able to use VT&R3 the same as in offline mode with datasets.
+You should now be able to use VT&R3. To start, open the [Web Interface](http://localhost:5200)
 
 #### LiDAR Point-Cloud-Based T&R
 
@@ -153,4 +153,4 @@ Open a web-browser and navigate to [localhost:5200](localhost:5200)
 tmuxp load ${VTRSRC}/launch/online_honeycomb_grizzly.launch.yaml
 ```
 
-You should now be able to use VT&R3 the same as in offline mode with dataset.
+You should now be able to use VT&R3. To start, open the [Web Interface](http://localhost:5200).

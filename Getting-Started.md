@@ -15,16 +15,11 @@ We also have some supplementary tutorials specific for the offline versions of [
 Please note the offline data was recorded manually and as such the path tracking may not function correctly.
 
 ### Prerequisites
-
-We use [tmux](https://github.com/tmux/tmux/wiki) and [tmuxp](https://github.com/tmux-python/tmuxp) to launch and run VT&amp;R3. They are useful tools that allow multiple terminal sessions to be launched and accessed simultaneously in a single window.
-
-In addition, you must first:
-
-- Install VT&amp;R3+UI inside `main` folder including all its dependencies
-- Download the `utias_20210921_ros2bag` dataset from [here](https://drive.google.com/drive/folders/1mPgBBOGbbJ6zS2oaua_9PlK7r7nP_N1I?usp=sharing) into `${VTRDATA}`.
+It is assumed that VT&R is [Installed](../Installation.md).
+Follow the [Docker Instructions](../Running-VTR3-from-a-Docker-Container)
 
 ASRL Lab Use Only:
-See the internal page for details on installing on the Grizzly.
+See the internal page for details on installing on the Grizzly or Warthog.
 
 ### Lidar Teach & Repeat
 

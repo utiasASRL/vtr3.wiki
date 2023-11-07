@@ -37,8 +37,11 @@ docker build -t vtr3 \
   --build-arg USERID=$(id -u) \
   --build-arg GROUPID=$(id -g) \
   --build-arg USERNAME=$(whoami) \
-  --build-arg HOMEDIR=${HOME} .
+  --build-arg HOMEDIR=${HOME} \
+  --build-arg CUDA_ARCH=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader) .
 ```
+
+The cuda argument is only required if you are building a cuda version of the Dockerfile. 
 
 You can then run the Docker image using the following example command:
 

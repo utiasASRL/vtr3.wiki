@@ -14,12 +14,16 @@ docker build -t vtr3 \
 Start a container with the image. You will need to install [Docker container runtime](https://nvidia.github.io/nvidia-container-runtime/) first. The following command also connects gpus, system display and host machine network to the container, see Docker documentation for more details.
 
 ```bash
-docker run -it --rm --name vtr3 \
+docker run -it --name vtr3 \
   --privileged \
   --network=host \
-  --gpus all \
+  --ipc=host \
+  --gpus=all \
   -e DISPLAY=$DISPLAY \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v ${VTRROOT}:${VTRROOT}:rw \
+  -v /dev:/dev \
+  vtr3
 ```
 
 Once you've created a docker container, you can access it later with

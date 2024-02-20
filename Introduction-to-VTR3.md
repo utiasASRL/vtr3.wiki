@@ -29,11 +29,11 @@ To compose a multi-experience map, the associated local maps from a small select
 
 Figure TODO shows the system architecture of VT&amp;R3 including its main components and information flow. VT&amp;R3 primarily relies on ROS2 to interface with sensors and robots and itself contains three ROS2 nodes:
 
-- **VT&amp;R3 Navigation System**: receives sensor data and user commands from the VT&amp;R3 User Interface, and publishes feedbacks to the UI and desired control commands to the robot. The navigation system contains the following modules:
-  - **State Machine**: gets user commands from the planning server and state updates from the route planner and state estimator and decides the current and desired state of the system and produces feedbacks that affect the subsequent system behavior.
-  - **State Estimator**: utilizes a sensor specific, customizable data processing pipeline for odometry, mapping and localization; takes data from sensor(s), constructs a topo-metric map of the environment represented by a STPG. During the repeat phase, localizes robot's live view against the stored map, computes relative transformation between the robot and the route being followed and sends it to the path tracker.
-  - **Route Planner**: given a user specified target location, plans a route on the network of taught routes in the form of a list of pose graph vertices and sends it to the state estimator and path tracker to initialize path following.
-  - **Path Tracker**: given a planned route (as a list of pose graph vertices) and robot's localization update from the state estimator, outputs the desired control command for the robot to follow the the route closely.
+- **VT&amp;R3 Navigation System**: receives sensor data and user commands from the VT&amp;R3 User Interface, and publishes feedback to the UI and desired control commands to the robot. The navigation system contains the following modules:
+  - **State Machine**: gets user commands from the planning server and state updates from the route planner and state estimator and decides the current and desired state of the system and produces feedbacks that affect the subsequent system behaviour.
+  - **State Estimator**: utilizes a sensor-specific, customizable data processing pipeline for odometry, mapping and localization; takes data from sensor(s), constructs a topo-metric map of the environment represented by an STPG. During the repeat phase, localizes the robot's live view against the stored map, computes relative transformation between the robot and the route being followed and sends it to the model predictive controller.
+  - **Route Planner**: given a user-specified target location, plans a route on the network of taught routes in the form of a list of pose graph vertices and sends it to the state estimator and MPC to initialize path following.
+  - **Model Predictive Controller**: given a planned route (as a list of pose graph vertices) and robot's localization update from the state estimator, outputs the desired control command for the robot to follow the route closely.
   - **Spatio-Temporal Pose Graph**: holds the STPG data structure in memory and provides an interface to access local maps stored in vertices.
 - **VT&amp;R3 User Interface**: provides an intuitive way of interacting with the VT&amp;R3 Navigation System via simple clicks instead of typing commands in a terminal.
 - **VT&amp;R3 Safety Monitor**: serves as a control command filter that looks at several safety-related factors (e.g. localization status, dead man's switch, etc) and determines whether a control command from the navigation system should be passed to the robot.
@@ -42,26 +42,26 @@ Figure TODO shows the system architecture of VT&amp;R3 including its main compon
 
 ![state machine](figs/state_machine.png)
 
-The state machine in VT&amp;R3 adopts a two-level hierarchical design. The higher level comprises three states: **Idle**, **Teach** and **Repeat**. **Teach** and **Repeat** are considered meta-states within which lower level states are defined as listed below. State transitions are triggered by user commands or when certain conditions are met. Figure TODO provides a graphical summary of the system's states and transition events.
+The state machine in VT&amp;R3 adopts a two-level hierarchical design. The higher level comprises three states: **Idle**, **Teach** and **Repeat**. **Teach** and **Repeat** are considered meta-states within which lower-level states are defined as listed below. State transitions are triggered by user commands or when certain conditions are met. Figure TODO provides a graphical summary of the system's states and transition events.
 
 - **Idle**: start-up and default state where the robot sits still and VT&amp;R3 waits for user inputs.
-- **Teach**: a meta-state where the robot is being taught a new route. Entering and exiting this meta-state happen immediately upon user's request.
-  - **Metric Localize**: entry point of the teach meta-state, where the system tries to localize the robot against the local map of the estimated closest vertex. Upon successful localization, a new vertex is added and linked back to the localized vertex. The newly created vertex serves as a branching point off the existing network of routes, from which a new route is being taught. **Metric Localize** then terminates, and the system tansitions into **Branch**.
+- **Teach**: a meta-state where the robot is taught a new route. Entering and exiting this meta-state happen immediately upon the user's request.
+  - **Metric Localize**: entry point of the teach meta-state, where the system tries to localize the robot against the local map of the estimated closest vertex. Upon successful localization, a new vertex is added and linked back to the localized vertex. The newly created vertex serves as a branching point off the existing network of routes, from which a new route is being taught. **Metric Localize** then terminates, and the system transitions into **Branch**.
   - **Branch**: a state within which a new route is being taught on top of the existing network of routes. The robot is supposed to be driven manually, and the navigation system constructs a topo-metric map of the traversed environment for the first time. Termination of this state leads to either **Idle** or **Merge** depending on user input.
-  - **Merge**: a state where the navigation system tries to perform a loop closure by localizing against one of the submaps from a list of candidate vertices specified by the user. When localization is succcessful and the result has been confirmed by the user, this state terminates and the system drops back to **Idle**.
-- **Repeat**: a meta-state where the robot drives autonomously along the taught network of routes towards a goal location. Entering this meta-state happens upon user's request, while exiting this meta-state may be due to either user's request or destination reached.
-  - **Plan**: entry point of the repeat meta-state, where the route planner receives the goal location and plans a route to it from robot's current location. Transitioning into **Metric Localize** is triggered when the route planner produces the route.
+  - **Merge**: a state where the navigation system tries to perform a loop closure by localizing against one of the submaps from a list of candidate vertices specified by the user. When localization is successful and the result has been confirmed by the user, this state terminates and the system drops back to **Idle**.
+- **Repeat**: a meta-state where the robot drives autonomously along the taught network of routes towards a goal location. Entering this meta-state happens upon the user's request, while exiting this meta-state may be due to either the user's request or the destination reached.
+  - **Plan**: entry point of the repeat meta-state, where the route planner receives the goal location and plans a route to it from the robot's current location. Transitioning into **Metric Localize** is triggered when the route planner produces the route.
   - **Metric Localize**: similar to the **Metric Localize** under **Teach** except that the system transitions into **Follow** upon successful localization.
-  - **Follow**: a state where the navigation system steers the robot to follow the planned route by localizing against its own map, while optionally constructing an additional topo-metric map of the traversed environment. Automatic transitioning to **Idle** happens when the robot reaches the end of the planned route.
+  - **Follow**: a state where the navigation system steers the robot to follow the planned route by localizing against its map, while optionally constructing an additional topo-metric map of the traversed environment. Automatic transitioning to **Idle** happens when the robot reaches the end of the planned route.
 
 ## State Estimation in VT&amp;R3 - the State Estimator Module
 
-As discussed above, the VT&amp;R3 state estimator module mainly constructs the topo-metric map of the environment and performs localization against the existing map to calculate path following errors. While construction of the topo-metric map is performed at all time during both **Teach** and **Repeat** (except during the **Plan** state), the specific map localization task depends on the lower-level state of the navigation system:
+As discussed above, the VT&amp;R3 state estimator module mainly constructs the topo-metric map of the environment and performs localization against the existing map to calculate path following errors. While construction of the topo-metric map is performed at all times during both **Teach** and **Repeat** (except during the **Plan** state), the specific map localization task depends on the lower-level state of the navigation system:
 
 - **Metric Localize**: localizes against the local map of the robot's closest vertex set by the user.
-- **Branch**: does not require any localization against exiting map.
+- **Branch**: does not require any localization against the existing map.
 - **Merge**: localizes against the local maps of a list of candidate vertices for loop closure specified by the user.
-- **Follow**: localizes against the robot's estimated closest vertex, which the estimate comes from odometry and previous localization results, and sends this result to the path tracker.
+- **Follow**: localizes against the robot's estimated closest vertex, which the estimate comes from odometry and previous localization results, and sends this result to the MPC.
 
 ### Data Processing Pipeline
 
@@ -71,11 +71,11 @@ The state estimator utilizes a sensor-specific, customizable data processing pip
 - **odometry** (incremental localization): estimates the robot's pose with respect to the local frame of the most recently created vertex in the pose graph.
 - **mapping**: generates a metric map of the environment from one or multiple sensor views.
 - **vertex creation**: determines whether a new vertex should be created, defines an associating local frame (usually the instant robot frame at which vertex is created), transforms the metric map to this frame and stores it into the vertex.
-- **localization** (map-based localization): given a target vertex, estimates the robot's pose with respect to the local frame of this vertex using its associated local map.
+- **localization** (map-based localization): given a target vertex, estimate the robot's pose with respect to the local frame of this vertex using its associated local map.
 
 ![pipeline](figs/pipeline.png)
 
-These functions are called by the state estimator for topo-metric map contruction and computing path following errors. The inputs to these functions depend on the current system state.
+These functions are called by the state estimator for topo-metric map construction and computing path following errors. The inputs to these functions depend on the current system state.
 
 TODO: LiDAR pipeline specification, Stereo-Camera pipeline specification
 
@@ -89,6 +89,14 @@ We use a ‘tree’ model to name vertices in the chain, going from the trunk ve
 
 ## Web-Based Graphical User Interface
 
-Please have a look at the turorials in [Launching VTR3](./Launching-VTR3) for how to use the GUI.
+Please have a look at the tutorials in [Launching VTR3](./Launching-VTR3) for how to use the GUI.
 
-## Path Tracker
+## Model Predictive Controller
+
+VT&R uses a model predictive controller (MPC) based on a corridor constraint to select appropriate velocity commands for the robot while driving autonomously.
+The MPC is used for two reasons 1) it allows the kinematic constraints of the robot to be considered and 2) it allows for paths the devaite from the **teach**, notably to avoid obstacles.
+MPC tuning is specific to each robot. However, we assume only kinematic inputs (a twist command) and delegate the low-level control to each robot individually.
+
+
+
+

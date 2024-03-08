@@ -66,9 +66,12 @@ Inside Docker container:
 # source the ROS2 workspace
 source /opt/ros/humble/setup.bash
 
-# build and install VTR3 packages
+# build and install all VTR3 packages
 cd ${VTRSRC}/main
 colcon build --symlink-install
+
+#If you only want one pipeline, use the env variable
+VTR_PIPELINE=VISION colcon build --symlink-install
 
 # build VTR3 web-based GUI
 VTRUI=${VTRSRC}/main/src/vtr_gui/vtr_gui/vtr-gui

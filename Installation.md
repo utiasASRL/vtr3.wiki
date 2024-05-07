@@ -29,7 +29,12 @@ git clone --recurse-submodules  git@github.com:utiasASRL/vtr3.git ${VTRSRC}
 
 ## System Dependencies
 
-This [Dockerfile](https://github.com/utiasASRL/vtr3/blob/main/Dockerfile) can be used as a reference for installing the system dependencies. The easy way is to create a Docker image from this Dockerfile and then install VT&amp;R3 in a container. Note that you must change the [environment variables](https://github.com/utiasASRL/vtr3/blob/main/Dockerfile#L27-L30) in the Dockerfile to match your own setup above. You can build the Docker image using the following example command:
+This [Dockerfile](https://github.com/utiasASRL/vtr3/blob/main/Dockerfile) can be used as a reference for installing the system dependencies. The easy way is to create a Docker image from this Dockerfile and then install VT&amp;R3 in a container. Note that you must change the [environment variables](https://github.com/utiasASRL/vtr3/blob/main/Dockerfile#L27-L30) in the Dockerfile to match your own setup above.
+
+The cuda version should be based on your machine. 
+For newer nvidia drivers, you can run `nvidia-smi --query-gpu=compute_cap --format=csv,noheader` to query your GPU's capability.
+For older nvidia drivers, look up your GPU  in [this link](https://developer.nvidia.com/cuda-gpus) to find the capability. Use the value **without** the dot. (e.g. "7.5" -> "75")
+You can build the Docker image using the following example command replacing the 86 with your value as determined using the methods above:
 
 ```bash
 cd ${VTRSRC}
@@ -38,7 +43,7 @@ docker build -t vtr3 \
   --build-arg GROUPID=$(id -g) \
   --build-arg USERNAME=$(whoami) \
   --build-arg HOMEDIR=${HOME} \
-  --build-arg CUDA_ARCH=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader) .
+  --build-arg CUDA_ARCH="86" .
 ```
 
 The cuda argument is only required if you are building a cuda version of the Dockerfile. 

@@ -48,7 +48,7 @@ docker build -t vtr3 \
 
 The cuda argument is only required if you are building a cuda version of the Dockerfile. 
 
-You can then run the Docker image using the following example command:
+You can then run the GPU Docker image using the following command:
 
 ```bash
 docker run -it --name vtr3 \
@@ -62,6 +62,7 @@ docker run -it --name vtr3 \
   -v /dev:/dev \
   vtr3
 ```
+If you have built the CPU dockerfile, remove `--gpus=all`
 
 ## Building VT&amp;R3
 

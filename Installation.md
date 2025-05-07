@@ -76,8 +76,11 @@ source /opt/ros/humble/setup.bash
 cd ${VTRSRC}/main
 colcon build --symlink-install
 
+#If you have < 64 GB of RAM, it is recommended to limit the number of threads CMake uses to reduce RAM. 
+MAKEFLAGS="-j2" colcon build --symlink-install
+
 #If you only want one pipeline, use the env variable
-VTR_PIPELINE=VISION colcon build --symlink-install
+VTR_PIPELINE=LIDAR colcon build --symlink-install
 
 # build VTR3 web-based GUI
 VTRUI=${VTRSRC}/main/src/vtr_gui/vtr_gui/vtr-gui

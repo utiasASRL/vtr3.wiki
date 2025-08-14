@@ -4,7 +4,7 @@ We try to design our navigation algorithms to be generalizable to a wide variety
 
 ## Directory Structure
 
-The following environment variables and their respective directories are assumed present. Feel free to change them to your own preference.
+The following environment variables and their respective directories are assumed to be present. Feel free to change them to your own preference.
 These should be appended to the end of `~/.bashrc`
 
 ```bash
@@ -34,7 +34,7 @@ This [Dockerfile](https://github.com/utiasASRL/vtr3/blob/main/Dockerfile) can be
 The cuda version should be based on your machine. 
 For newer nvidia drivers, you can run `nvidia-smi --query-gpu=compute_cap --format=csv,noheader` to query your GPU's capability.
 For older nvidia drivers, look up your GPU  in [this link](https://developer.nvidia.com/cuda-gpus) to find the capability. Use the value **without** the dot. (e.g. "7.5" -> "75")
-You can build the Docker image using the following example command replacing the 86 with your value as determined using the methods above:
+You can build the Docker image using the following example command, replacing the 86 with your value as determined using the methods above:
 
 ```bash
 cd ${VTRSRC}
@@ -83,7 +83,6 @@ MAKEFLAGS="-j2" colcon build --symlink-install
 VTR_PIPELINE=LIDAR colcon build --symlink-install
 
 # build VTR3 web-based GUI
-VTRUI=${VTRSRC}/main/src/vtr_gui/vtr_gui/vtr-gui
 npm --prefix ${VTRUI} install ${VTRUI}
 npm --prefix ${VTRUI} run build
 ```

@@ -2,7 +2,7 @@ Some datasets can be downloaded from [here](https://drive.google.com/drive/folde
 
 ```text
 |- ${VTRDATA}
-  |- utias_20210921_ros2bag
+  |- utias_2023_lidar
 ```
 
-These datasets are collected at the UTIAS campus using a Clearpath Grizzly UGV equipped with a Waymo Honeycomb LiDAR and a Bumblebee XB3 stereo camera.
+These datasets are collected at the UTIAS campus using a Clearpath Warthog UGV equipped with an Ouster OS-1 Rev7 LiDAR.

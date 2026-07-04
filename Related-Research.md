@@ -18,3 +18,8 @@
 - Gridseth and Barfoot, DeepMEL: Compiling Visual Multi-Experience Localization into a Deep Neural Network, ICRA'20
 - Congram and Barfoot, Relatively Lazy: Indoor-Outdoor Navigation Using Vision and GNSS, CRV'21
 - Burnett et al., Are We Ready for Radar to Replace Lidar in All-Weather Mapping and Localization?, IROS'22
+- Sehn et al., Off the Beaten Track: Laterally Weighted Motion Planning for Local Obstacle Avoidance, T-FR'23
+- Qiao, Krawciw et al., Radar Teach and Repeat: Architecture and Initial Field Testing, ICRA'25
+- Fisker et al., UAV See, UGV Do: Aerial Imagery and Virtual Teach Enabling Zero-Shot Ground Vehicle Repeat, IROS'25
+- Krawciw and Barfoot, Local Maps are All You Need: A Review of Topometric Teach and Repeat Navigation, Annual Reviews of Control, Robotics and Automation '26
+

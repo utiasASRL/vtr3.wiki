@@ -2,6 +2,7 @@ Welcome to the VT&amp;R3 wiki!
 
 ## Introduction
 
+- [Topometric Teach and Repeat Review](https://www.annualreviews.org/content/journals/10.1146/annurev-control-032724-020548)
 - [Conceptual Design (Yuchen Wu's MASc Thesis Chapter 2)](http://asrl.utias.utoronto.ca/~tdb/bib/wu_masc22.pdf)
 - [Related Research](Related-Research)
 

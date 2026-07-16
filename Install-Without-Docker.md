@@ -1,5 +1,7 @@
 ## Hardware Recommendation
 
+* NOTE: This practice is now deprecated. Please use docker installation!
+
 ### Computation
 
 VT&amp;R3 requires a high-powered, NVIDIA GPU-enabled machine that is able to run [Ubuntu 20.04](https://ubuntu.com/). Example:

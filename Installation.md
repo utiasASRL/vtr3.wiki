@@ -63,6 +63,9 @@ docker run -it --name vtr3 \
 If you have want to use the CPU dockerfile, remove `--gpus=all` and change `utiasasrl/vtr3:latest` to `utiasasrl/vtr3:cpu-latest`.
 The run command will set the username and permissions to match your user. This will make it easier to run.
 
+Note that if you wish to attach another terminal to the same container, you will need to explicitly request the entrypoint.
+`docker exec -it vtr3 entrypoint.sh bash`
+
 ## Building VT&amp;R3
 
 Inside Docker container:
